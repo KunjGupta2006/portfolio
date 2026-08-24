@@ -1,5 +1,13 @@
 export const projects = [
   {
+    name: "Atelier",
+    description:
+      "Full-stack custom apparel e-commerce platform with a live design editor — customers design their own T-shirts and place custom orders end-to-end.",
+    tags: ["Next.js", "TypeScript", "Prisma", "Supabase", "Clerk", "Konva.js", "Razorpay", "Cloudinary"],
+    live: "https://theme-store-ebon.vercel.app/",
+    github: "https://github.com/KunjGupta2006/theme-store",
+  },
+  {
     name: "Echo",
     description:
       "Real-time chat & video calling platform with sub-100ms message delivery via Socket.io and peer-to-peer video via WebRTC — no third-party SDK costs.",
