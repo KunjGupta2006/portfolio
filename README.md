@@ -2,7 +2,7 @@
 
 Personal portfolio website built with Next.js 14, TypeScript, Tailwind CSS, and Framer Motion.
 
-🔗 **Live:** [kunj-gupta.vercel.app](https://kunj-gupta.vercel.app)
+🔗 **Live:** [kunj-gupta.vercel.app](https://kunjgupta.com)
 
 ---
 
