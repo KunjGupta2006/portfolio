@@ -12,7 +12,7 @@ export const projects = [
     description:
       "Real-time chat & video calling platform with sub-100ms message delivery via Socket.io and peer-to-peer video via WebRTC — no third-party SDK costs.",
     tags: ["React", "Node.js", "Socket.io", "WebRTC", "MongoDB", "JWT"],
-    live: "https://echo-live.vercel.app",
+    live: "https://echo-aixf.vercel.app",
     github: "https://github.com/KunjGupta2006/Echo",
   },
   {
@@ -28,7 +28,7 @@ export const projects = [
     description:
       "Full-featured e-commerce storefront with Context API cart management, dynamic product filtering, and role-based JWT access control across all REST routes.",
     tags: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
-    live: "https://obsidian-store.vercel.app",
+    live: "https://obsidian-shop.vercel.app",
     github: "https://github.com/KunjGupta2006/Obsidian",
   },
   {
@@ -36,7 +36,7 @@ export const projects = [
     description:
       "Server-rendered travel marketplace with full CRUD on MVC architecture, Passport.js session auth, and Cloudinary image upload pipeline.",
     tags: ["Node.js", "Express", "MongoDB", "EJS", "Cloudinary"],
-    live: "https://tripix.vercel.app",
+    live: "https://tripix.onrender.com/listings",
     github: "https://github.com/KunjGupta2006/Tripix",
   },
 ];
@@ -52,5 +52,5 @@ export const links = {
   github: "https://github.com/KunjGupta2006",
   linkedin: "https://www.linkedin.com/in/kunjgupta536/",
   email: "kunjg536@gmail.com",
-  live: "https://kunj-gupta.vercel.app",
+  live: "https://kunjgupta.com",
 };
