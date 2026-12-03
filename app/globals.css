@@ -10,12 +10,12 @@
 }
 
 .dark {
-  --bg: #030519;
-  --bg-subtle: #141414;
-  --border: #262626;
+  --bg: #050714;
+  --bg-subtle: #0e1120;
+  --border: #1e2235;
   --text: #fafafa;
   --text-muted: #a1a1aa;
---accent: #e9e9ff;
+  --accent: #e9e9ff;
 }
 
 * { box-sizing: border-box; }
@@ -23,9 +23,17 @@
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), monospace;
 }
 
 ::selection { background: rgba(37, 99, 235, 0.15); }

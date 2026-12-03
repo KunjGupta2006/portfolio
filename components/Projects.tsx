@@ -1,41 +1,73 @@
 "use client";
-import { motion } from "framer-motion";
+
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "./Icons";
-import { projects } from "@/lib/data";
+import { Project, projects } from "@/lib/data";
+import { ProjectPreview } from "./ProjectPreview";
 
 export function Projects() {
+  const [hoveredProject, setHoveredProject] = useState<string | null>(null);
+
   return (
-    <section id="projects" style={{ maxWidth: "720px", margin: "0 auto", padding: "0 24px 80px" }}>
+    <section
+      id="projects"
+      style={{ maxWidth: "720px", margin: "0 auto", padding: "0 24px 88px" }}
+    >
       <motion.p
-        initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }} transition={{ duration: 0.4 }}
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4 }}
+        className="font-mono-code"
         style={{
-          fontSize: "12px", color: "var(--accent)", fontWeight: 500,
-          letterSpacing: "0.06em", textTransform: "uppercase" as const,
-          marginBottom: "8px", fontFamily: "var(--font-geist-mono)",
+          fontSize: "12px",
+          color: "var(--accent)",
+          fontWeight: 500,
+          letterSpacing: "0.06em",
+          textTransform: "uppercase",
+          marginBottom: "8px",
         }}
       >
         Projects
       </motion.p>
       <motion.h2
-        initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.1 }}
-        style={{ fontSize: "22px", fontWeight: 600, letterSpacing: "-0.02em", color: "var(--text)", marginBottom: "32px" }}
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: 0.08 }}
+        className="font-display"
+        style={{
+          fontSize: "32px",
+          fontWeight: 400,
+          letterSpacing: "-0.02em",
+          color: "var(--text)",
+          marginBottom: "28px",
+        }}
       >
-        Things I&apos;ve built
+        Selected Work
       </motion.h2>
 
       <div style={{ display: "flex", flexDirection: "column" }}>
         {projects.map((project, i) => (
           <motion.div
             key={project.name}
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "30px" }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
+            transition={{ duration: 0.45, delay: i * 0.08 }}
           >
-            <ProjectCard {...project} />
+            <ProjectRow
+              project={project}
+              isHovered={hoveredProject === project.name}
+              onHoverStart={() => setHoveredProject(project.name)}
+              onHoverEnd={() =>
+                setHoveredProject((prev) =>
+                  prev === project.name ? null : prev
+                )
+              }
+            />
           </motion.div>
         ))}
       </div>
@@ -43,61 +75,162 @@ export function Projects() {
   );
 }
 
-function ProjectCard({ name, description, tags, live, github }: (typeof projects)[0]) {
+function ProjectRow({
+  project,
+  isHovered,
+  onHoverStart,
+  onHoverEnd,
+}: {
+  project: Project;
+  isHovered: boolean;
+  onHoverStart: () => void;
+  onHoverEnd: () => void;
+}) {
   return (
     <div
+      onMouseEnter={onHoverStart}
+      onMouseLeave={onHoverEnd}
+      className="relative"
       style={{
-        padding: "24px 0", borderBottom: "1px solid var(--border)",
-        borderLeft: "2px solid transparent", paddingLeft: "0px",
-        transition: "border-left-color 0.3s ease, padding-left 0.5s ease",
-      }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.borderLeftColor = "var(--accent)";
-        (e.currentTarget as HTMLElement).style.paddingLeft = "12px";
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLElement).style.borderLeftColor = "transparent";
-        (e.currentTarget as HTMLElement).style.paddingLeft = "0px";
+        padding: "24px 0",
+        borderBottom: "1px solid var(--border)",
+        borderLeft: isHovered
+          ? "2px solid var(--text)"
+          : "2px solid transparent",
+        paddingLeft: isHovered ? "14px" : "0px",
+        transition: "border-left-color 0.25s ease, padding-left 0.3s ease",
       }}
     >
-      <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "16px", marginBottom: "10px" }}>
-        <h3 style={{ fontSize: "15px", fontWeight: 600, color: "var(--text)", letterSpacing: "-0.01em" }}>{name}</h3>
-        <div style={{ display: "flex", gap: "12px", flexShrink: 0 }}>
-          {github && (
-            <a href={github} target="_blank" rel="noopener noreferrer"
-              style={{ display: "flex", alignItems: "center", color: "var(--text-muted)", transition: "color 0.15s" }}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--text)")}
-              onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--text-muted)")}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "flex-start",
+          justifyContent: "space-between",
+          gap: "16px",
+          marginBottom: "8px",
+        }}
+      >
+        <div>
+          <h3
+            className="font-display"
+            style={{
+              fontSize: "22px",
+              fontWeight: 400,
+              color: "var(--text)",
+              letterSpacing: "-0.01em",
+              lineHeight: 1.2,
+            }}
+          >
+            {project.name}
+          </h3>
+          <p
+            className="font-mono-code"
+            style={{
+              fontSize: "11px",
+              color: "var(--text-muted)",
+              marginTop: "3px",
+            }}
+          >
+            {project.subtitle}
+          </p>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            gap: "12px",
+            flexShrink: 0,
+            paddingTop: "4px",
+          }}
+        >
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.name} GitHub`}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                color: "var(--text-muted)",
+                transition: "color 0.15s",
+              }}
             >
               <GithubIcon size={14} />
             </a>
           )}
-          {live && (
-            <a href={live} target="_blank" rel="noopener noreferrer"
-              style={{ display: "flex", alignItems: "center", gap: "3px", fontSize: "12px", color: "var(--text-muted)", transition: "color 0.15s" }}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--text)")}
-              onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--text-muted)")}
-            >
-              Live <ArrowUpRight size={12} />
-            </a>
-          )}
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "3px",
+              fontSize: "12px",
+              color: "var(--text-muted)",
+              transition: "color 0.15s",
+            }}
+          >
+            Live <ArrowUpRight size={12} />
+          </a>
         </div>
       </div>
-      <p style={{ fontSize: "12px", lineHeight: 1.65, color: "var(--text-muted)", marginBottom: "14px" }}>{description}</p>
+
+      <p
+        style={{
+          fontSize: "13.5px",
+          lineHeight: 1.7,
+          color: "var(--text-muted)",
+          marginBottom: "14px",
+        }}
+      >
+        {project.description}
+      </p>
+
       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-        {tags.map((tag) => (
-          <motion.span key={tag} whileHover={{ scale: 1.05, y: -1 }}
-            transition={{ type: "spring", stiffness: 400, damping: 20 }}
+        {project.tags.map((tag) => (
+          <span
+            key={tag}
+            className="font-mono-code"
             style={{
-              fontSize: "11px", padding: "2px 8px", borderRadius: "4px",
-              background: "var(--bg-subtle)", border: "1px solid var(--border)",
-              color: "var(--text-muted)", fontFamily: "var(--font-geist-mono)", display: "inline-block",
+              fontSize: "11px",
+              padding: "2px 8px",
+              borderRadius: "4px",
+              background: "var(--bg-subtle)",
+              border: "1px solid var(--border)",
+              color: "var(--text-muted)",
+              display: "inline-block",
             }}
           >
             {tag}
-          </motion.span>
+          </span>
         ))}
       </div>
+
+      {/* Hover-only floating preview emerging beside the card on desktop (xl+) */}
+      <AnimatePresence>
+        {isHovered && (
+          <div className="hidden xl:block absolute left-[calc(100%+28px)] top-1/2 -translate-y-1/2 w-[340px] z-30 pointer-events-none">
+            <ProjectPreview key={project.name} project={project} />
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Hover-only inline preview emerging below the card on smaller screens */}
+      <AnimatePresence>
+        {isHovered && (
+          <motion.div
+            initial={{ opacity: 0, height: 0, marginTop: 0 }}
+            animate={{ opacity: 1, height: "auto", marginTop: 16 }}
+            exit={{ opacity: 0, height: 0, marginTop: 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="xl:hidden overflow-hidden"
+          >
+            <ProjectPreview key={project.name} project={project} />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

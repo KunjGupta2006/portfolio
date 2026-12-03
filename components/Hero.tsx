@@ -1,10 +1,12 @@
 "use client";
+
 import { useEffect, useRef, useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, FileText, Download } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./Icons";
-import { links } from "@/lib/data";
+import { HERO_ROLES, links } from "@/lib/data";
 import { RESUME_PATH, RESUME_DRIVE_FALLBACK_URL } from "@/lib/config";
+import { ResumeModal } from "./ResumeModal";
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
@@ -18,10 +20,10 @@ export function Hero() {
     import("typed.js").then(({ default: Typed }) => {
       if (!typedRef.current) return;
       typed = new Typed(typedRef.current, {
-        strings: ["Full-Stack Developer", "React Enthusiast"],
-        typeSpeed: 55,
-        backSpeed: 30,
-        backDelay: 2000,
+        strings: HERO_ROLES,
+        typeSpeed: 48,
+        backSpeed: 26,
+        backDelay: 1900,
         loop: true,
         showCursor: true,
         cursorChar: "|",
@@ -30,7 +32,6 @@ export function Hero() {
     return () => typed?.destroy();
   }, []);
 
-  // Check if local PDF exists
   useEffect(() => {
     fetch(RESUME_PATH, { method: "HEAD" })
       .then((res) => setResumeAvailable(res.ok))
@@ -58,88 +59,134 @@ export function Hero() {
 
   return (
     <>
-      <section id="about" style={{ maxWidth: "720px", margin: "0 auto", padding: "140px 24px 80px" }}>
+      <section
+        id="about"
+        style={{
+          maxWidth: "720px",
+          margin: "0 auto",
+          padding: "140px 24px 88px",
+        }}
+      >
         <div style={{ marginBottom: "32px" }}>
           <motion.p
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1, ease }}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08, ease }}
+            className="font-mono-code"
             style={{
-              fontSize: "13px", color: "var(--accent)", fontWeight: 500,
-              letterSpacing: "0.04em", textTransform: "uppercase",
-              marginBottom: "16px", fontFamily: "var(--font-geist-mono)", minHeight: "20px",
+              fontSize: "12px",
+              color: "var(--accent)",
+              fontWeight: 500,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              marginBottom: "16px",
+              minHeight: "20px",
             }}
           >
             <span ref={typedRef} />
           </motion.p>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2, ease }}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.16, ease }}
+            className="font-display"
             style={{
-              fontSize: "clamp(32px, 5vw, 48px)", fontWeight: 700,
-              letterSpacing: "-0.03em", lineHeight: 1.1, color: "var(--text)", marginBottom: "20px",
+              fontSize: "clamp(42px, 6.5vw, 64px)",
+              fontWeight: 400,
+              letterSpacing: "-0.02em",
+              lineHeight: 1.05,
+              color: "var(--text)",
+              marginBottom: "20px",
             }}
           >
-            Hi, I&apos;m Kunj Gupta.
+            Hi, I&apos;m <span className="italic">Kunj Gupta.</span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3, ease }}
-            style={{ fontSize: "16px", lineHeight: 1.7, color: "var(--text-muted)", maxWidth: "520px" }}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.24, ease }}
+            style={{
+              fontSize: "15px",
+              lineHeight: 1.75,
+              color: "var(--text-muted)",
+              maxWidth: "540px",
+            }}
           >
-            I build and ship full-stack web applications — from real-time
-            communication platforms to AI-powered tools. I care about clean
-            architecture, good DX, and things that actually work in production.
+            Computer Science undergraduate shipping production full-stack
+            systems — from concurrency-safe Prisma &amp; Razorpay backends and
+            WebRTC real-time apps to responsive client sites, grounded in DSA and
+            foundational Supervised ML.
           </motion.p>
         </div>
 
+        {/* Clean Action Row */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4, ease }}
-          style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.32, ease }}
+          style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}
         >
           <motion.a
             href={`mailto:${links.email}`}
-            whileHover={{ y: -2, boxShadow: "0 4px 16px rgba(37,99,235,0.25)" }}
+            whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
             style={{
-              display: "inline-flex", alignItems: "center", gap: "6px",
-              padding: "8px 16px", background: "var(--accent)", color: "var(--border)",
-              borderRadius: "6px", fontSize: "13px", fontWeight: 500,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              padding: "8px 16px",
+              background: "var(--accent)",
+              color: "var(--bg)",
+              borderRadius: "6px",
+              fontSize: "13px",
+              fontWeight: 500,
             }}
           >
             <Mail size={13} /> Get in touch
           </motion.a>
 
           <motion.button
+            type="button"
             onClick={handlePreview}
-            whileHover={{ y: -3, scale: 1.02, borderColor: "var(--text-muted)", color: "var(--text)" }}
+            whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
             style={{
-              display: "inline-flex", alignItems: "center",
-              gap: "6px", padding: "8px 16px", border: "1px solid var(--border)",
-              borderRadius: "8px", fontSize: "13px", color: "var(--text-muted)",
-              transition: "border-color 0.3s ease, color 0.3s ease", cursor: "pointer",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              padding: "8px 16px",
+              border: "1px solid var(--border)",
+              borderRadius: "6px",
+              fontSize: "13px",
+              color: "var(--text-muted)",
               background: "transparent",
+              cursor: "pointer",
             }}
           >
             <FileText size={13} /> Resume
           </motion.button>
 
           <motion.button
+            type="button"
             onClick={handleDownload}
-            whileHover={{ y: -3, scale: 1.02, borderColor: "var(--text-muted)", color: "var(--text)" }}
+            whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            title={resumeAvailable ? "Download resume as PDF" : "Opens in Google Drive"}
+            title={
+              resumeAvailable ? "Download resume PDF" : "Opens in Google Drive"
+            }
             style={{
-              display: "inline-flex", alignItems: "center",
-              gap: "6px", padding: "8px 16px", border: "1px solid var(--border)",
-              borderRadius: "8px", fontSize: "13px", color: "var(--text-muted)",
-              transition: "border-color 0.3s ease, color 0.3s ease", cursor: "pointer",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              padding: "8px 16px",
+              border: "1px solid var(--border)",
+              borderRadius: "6px",
+              fontSize: "13px",
+              color: "var(--text-muted)",
               background: "transparent",
+              cursor: "pointer",
             }}
           >
             <Download size={13} /> {resumeAvailable ? "Download" : "Drive ↗"}
@@ -149,29 +196,37 @@ export function Hero() {
             href={links.github}
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ y: -3, scale: 1.02, borderColor: "var(--text-muted)", color: "var(--text)" }}
+            whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
             style={{
-              display: "inline-flex", alignItems: "center",
-              gap: "6px", padding: "8px 16px", border: "1px solid var(--border)",
-              borderRadius: "8px", fontSize: "13px", color: "var(--text-muted)",
-              transition: "border-color 0.3s ease, color 0.3s ease", cursor: "pointer",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              padding: "8px 16px",
+              border: "1px solid var(--border)",
+              borderRadius: "6px",
+              fontSize: "13px",
+              color: "var(--text-muted)",
             }}
           >
             <GithubIcon size={13} /> GitHub <ArrowUpRight size={11} />
           </motion.a>
 
           <motion.a
-            href={links.linkedin} target="_blank" rel="noopener noreferrer"
-            whileHover={{ y: -3, scale: 1.02, borderColor: "var(--text-muted)", color: "var(--text)" }}
+            href={links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
             style={{
-              display: "inline-flex", alignItems: "center",
-              gap: "6px", padding: "8px 16px", border: "1px solid var(--border)",
-              borderRadius: "8px", fontSize: "13px", color: "var(--text-muted)",
-              transition: "border-color 0.3s ease, color 0.3s ease", cursor: "pointer",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              padding: "8px 16px",
+              border: "1px solid var(--border)",
+              borderRadius: "6px",
+              fontSize: "13px",
+              color: "var(--text-muted)",
             }}
           >
             <LinkedinIcon size={13} /> LinkedIn <ArrowUpRight size={11} />
@@ -179,60 +234,10 @@ export function Hero() {
         </motion.div>
       </section>
 
-      {/* Resume Preview Modal */}
-      {resumeModalOpen && (
-        <ResumeModal onClose={() => setResumeModalOpen(false)} />
-      )}
+      <ResumeModal
+        isOpen={resumeModalOpen}
+        onClose={() => setResumeModalOpen(false)}
+      />
     </>
-  );
-}
-
-function ResumeModal({ onClose }: { onClose: () => void }) {
-  useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleEsc);
-    return () => window.removeEventListener("keydown", handleEsc);
-  }, [onClose]);
-
-  return (
-    <div
-      className="resume-modal-overlay"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div
-        className="resume-modal"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="resume-modal-header">
-          <span style={{ fontSize: "14px", fontWeight: 600, color: "var(--text)" }}>
-            Resume Preview
-          </span>
-          <button
-            onClick={onClose}
-            style={{
-              background: "transparent",
-              border: "1px solid var(--border)",
-              borderRadius: "6px",
-              padding: "4px 10px",
-              color: "var(--text-muted)",
-              fontSize: "12px",
-              cursor: "pointer",
-            }}
-          >
-            ESC
-          </button>
-        </div>
-        <div className="resume-modal-body">
-          <iframe
-            src={`${RESUME_PATH}#toolbar=0&navpanes=0`}
-            title="Resume Preview"
-          />
-        </div>
-      </div>
-    </div>
   );
 }
