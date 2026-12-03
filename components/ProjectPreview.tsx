@@ -1,46 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Project } from "@/lib/data";
 
-interface PreviewMeta {
-  title: string | null;
-  description: string | null;
-  screenshotUrl: string | null;
-}
-
-const previewCache = new Map<string, PreviewMeta>();
-
 export function ProjectPreview({ project }: { project: Project }) {
-  const [meta, setMeta] = useState<PreviewMeta | null>(() =>
-    previewCache.get(project.live) ?? null
-  );
-  const [imgLoaded, setImgLoaded] = useState(false);
   const [imgError, setImgError] = useState(false);
-
-  useEffect(() => {
-    if (previewCache.has(project.live)) return;
-
-    let cancelled = false;
-    fetch(`/api/preview?url=${encodeURIComponent(project.live)}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: PreviewMeta | null) => {
-        if (cancelled || !data) return;
-        previewCache.set(project.live, data);
-        setMeta(data);
-      })
-      .catch(() => {
-        if (!cancelled) setImgError(true);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [project.live]);
-
-  const showScreenshot = Boolean(meta?.screenshotUrl) && !imgError;
 
   return (
     <motion.div
@@ -76,31 +42,26 @@ export function ProjectPreview({ project }: { project: Project }) {
         </span>
       </div>
 
-      {/* 16:10 Landing Page Screenshot */}
+      {/* 16:10 Landing Page Preview */}
       <div
         className="relative aspect-[16/10] w-full overflow-hidden"
         style={{ background: "var(--bg-subtle)" }}
       >
-        {showScreenshot && (
+        {!imgError ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={meta!.screenshotUrl!}
+            src={project.previewImage}
             alt={`${project.name} landing page preview`}
-            onLoad={() => setImgLoaded(true)}
             onError={() => setImgError(true)}
-            className={`w-full h-full object-cover object-top transition-opacity duration-300 ${
-              imgLoaded ? "opacity-100" : "opacity-0"
-            }`}
+            className="w-full h-full object-cover object-top"
           />
-        )}
-
-        {(!showScreenshot || !imgLoaded) && (
+        ) : (
           <div className="absolute inset-0 p-5 flex flex-col justify-between">
             <span
               className="text-[10px] font-mono-code uppercase tracking-wider"
               style={{ color: "var(--text-muted)" }}
             >
-              {!imgError && !meta ? "Loading preview..." : project.badge}
+              {project.badge}
             </span>
             <div>
               <div
@@ -109,10 +70,7 @@ export function ProjectPreview({ project }: { project: Project }) {
               >
                 {project.name}
               </div>
-              <div
-                className="text-xs"
-                style={{ color: "var(--text-muted)" }}
-              >
+              <div className="text-xs" style={{ color: "var(--text-muted)" }}>
                 {project.subtitle}
               </div>
             </div>

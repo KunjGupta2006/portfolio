@@ -9,6 +9,7 @@ export interface Project {
   badge: string;
   domainLabel: string;
   accentColor: string;
+  previewImage: string;
 }
 
 export interface SkillGroup {
@@ -40,6 +41,7 @@ export const projects: Project[] = [
     badge: "Client Project · Live",
     domainLabel: "shreekunjfarms.in",
     accentColor: "#10B981",
+    previewImage: "/projects/shreekunj.png",
   },
   {
     name: "Atelier",
@@ -67,6 +69,7 @@ export const projects: Project[] = [
     badge: "Full-Stack · E-Commerce",
     domainLabel: "theme-store-ebon.vercel.app",
     accentColor: "#6366F1",
+    previewImage: "/projects/atelier.webp",
   },
   {
     name: "Echo",
@@ -93,6 +96,7 @@ export const projects: Project[] = [
     badge: "Real-Time · WebRTC",
     domainLabel: "echo-aixf.onrender.com",
     accentColor: "#0EA5E9",
+    previewImage: "/projects/echo.webp",
   },
 ];
 
