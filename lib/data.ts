@@ -69,7 +69,7 @@ export const projects: Project[] = [
     badge: "Full-Stack · E-Commerce",
     domainLabel: "theme-store-ebon.vercel.app",
     accentColor: "#6366F1",
-    previewImage: "/projects/atelier.webp",
+    previewImage: "/projects/atelier.png",
   },
   {
     name: "Echo",
@@ -96,7 +96,7 @@ export const projects: Project[] = [
     badge: "Real-Time · WebRTC",
     domainLabel: "echo-aixf.onrender.com",
     accentColor: "#0EA5E9",
-    previewImage: "/projects/echo.webp",
+    previewImage: "/projects/echo.png",
   },
 ];
 

@@ -86,11 +86,24 @@ function ProjectRow({
   onHoverStart: () => void;
   onHoverEnd: () => void;
 }) {
+  const openLive = () => {
+    window.open(project.live, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <div
+      role="link"
+      tabIndex={0}
+      onClick={openLive}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLive();
+        }
+      }}
       onMouseEnter={onHoverStart}
       onMouseLeave={onHoverEnd}
-      className="relative"
+      className="relative cursor-pointer"
       style={{
         padding: "24px 0",
         borderBottom: "1px solid var(--border)",
@@ -149,6 +162,7 @@ function ProjectRow({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${project.name} GitHub`}
+              onClick={(e) => e.stopPropagation()}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -163,6 +177,7 @@ function ProjectRow({
             href={project.live}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
             style={{
               display: "flex",
               alignItems: "center",
